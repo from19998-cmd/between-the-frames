@@ -44,6 +44,10 @@ dialog article>img{position:relative;background:#111;object-fit:contain;aspect-r
 dialog article>div{background:var(--paper);padding:clamp(26px,3vw,46px) max(6%,calc((var(--sheet) - 780px)/2)) 48px}
 dialog article h2{font-size:clamp(27px,3vw,42px);font-weight:850}
 dialog article h4{display:flex;align-items:center;gap:12px}
+.film-plate{margin:24px 0 0}
+.film-plate img{display:block;aspect-ratio:auto;max-height:58svh;object-fit:contain;background:#111}
+.film-plate figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding-top:9px;color:#555;font-size:14px}
+.film-plate figcaption a{margin:0}
 dialog article h4:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
 dialog #close{right:max(12px,calc((100% - var(--sheet))/2 + 16px));top:clamp(22px,6svh,68px);transition:scale .2s,opacity .25s;opacity:0}
 dialog.shown #close{opacity:1}

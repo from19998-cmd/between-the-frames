@@ -140,7 +140,7 @@
  .film-intro{padding:0;border:0;margin:13px 0 16px;font-size:15px}
  .film-intro small{margin-top:6px}
  #open-film{font-size:14px}
- #years{display:grid;grid-template-columns:repeat(6,1fr);margin:18px 0 14px;row-gap:4px}
+ #years{display:grid;grid-template-columns:repeat(7,1fr);margin:18px 0 14px;row-gap:4px}
  #years button{width:100%;min-width:0;font-size:13px;padding-top:29px}
  #years:before{box-shadow:0 53px 0 #181818}
  #years button{height:49px}

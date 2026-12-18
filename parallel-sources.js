@@ -1,5 +1,6 @@
 // 图片出处、宽度、高度。两张专题封面采用本展的原创概念拼贴。
 const parallelSources = {
+  "pose": ["https://beforesandafters.com/2022/12/12/inside-the-mechanical-and-3d-printed-puppet-head-process-used-for-guillermo-del-toros-pinocchio/",1200,807],
   "beetle": ["https://mubi.com/en/us/films/the-cameramans-revenge",1280,720],
   "kong": ["https://mubi.com/en/us/films/king-kong",1280,720],
   "jason": ["https://mubi.com/en/us/films/jason-and-the-argonauts",1280,720],

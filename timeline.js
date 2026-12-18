@@ -6,18 +6,20 @@
  const years = $('#years');
  const eras = $('#eras');
  const plan = ['工业奠基','东方与作者觉醒','3D 革命与双轨','风格化与平权'];
- let current = 7; // 展览封面选用《千与千寻》
+ let current = 0; // 从编年首部作品《汽船威利》开始
  let matches = [];
  let swipe = null;
  let scrub = null;
  const shortDate = id => films[id][0].slice(0,4);
- years.innerHTML = films.map(([date,name],i) =>
-  `<button data-year="${i}" aria-label="${date} ${name}">${shortDate(i)}</button>`
+ years.innerHTML = filmOrder.map(i =>
+  `<button data-year="${i}" aria-label="${films[i][0]} ${films[i][1]}">${shortDate(i)}</button>`
  ).join('');
  eras.innerHTML = plan.map((name,i) =>
   `<button data-era="${i+1}"><span><b>${num(i+1)}</b>${name}</span></button>`
  ).join('');
 
+ const yearButtons = [];
+ for(const button of years.children) yearButtons[+button.dataset.year]=button;
  const marker=document.createElement('span');
  marker.className='year-marker';
  marker.setAttribute('aria-hidden','true');
@@ -31,7 +33,7 @@
  function moveMarker(){
   marker.hidden=current<0;
   if(marker.hidden)return;
-  const {x,y}=locate(years.children[current]);
+  const {x,y}=locate(yearButtons[current]);
   marker.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
  }
  function hidePreview(){preview.classList.remove('visible')}
@@ -67,7 +69,7 @@
 
  function markControls(){
   moveMarker();
-  all('#years button').forEach((btn,id) => {
+  yearButtons.forEach((btn,id) => {
    btn.disabled = !matches.includes(id);
    btn.setAttribute('aria-current',id === current);
   });
@@ -100,7 +102,7 @@
    if(+slot.dataset.id !== id) holder.innerHTML = photo(id,name);
    slot.dataset.id = id;
    if(index===1){
-    holder.style.setProperty('--backdrop',`url("assets/${id+1}.webp")`);
+    holder.style.setProperty('--backdrop',`url("${filmImage(id)}")`);
     slot.setAttribute('aria-label','打开'+name+'深度档案');
     slot.dataset.film = id;
    }else{
@@ -149,7 +151,7 @@
   });
   Promise.allSettled(rolls).then(()=>{date.textContent=value});
  }
- function show(id,dir=Math.sign(id-current)){
+ function show(id,dir=Math.sign(matches.indexOf(id)-matches.indexOf(current))){
   if(!matches.includes(id)) return;
   const oldDate=films[current]?.[0]||'';
   current = id;
@@ -161,8 +163,7 @@
   const long = name.length>6 || en.length>20;
   $('.film-heading').innerHTML = `<div class="film-meta"><b>${date}</b><span>${studio.replace('吉卜力','吉卜力工作室')}</span></div>
    <div class="film-name${long?' long':''}">${name}<i lang="en">${en}</i></div>`;
-  const caption = intro.replace('几乎没人说话，','几乎没人说话，<br>');
-  $('.film-intro').innerHTML = `${caption}<small title="${breakthroughs[id]}">${tech}</small>`;
+  $('.film-intro').innerHTML = `${intro}<small title="${breakthroughs[id]}">${tech}</small>`;
   $('#open-film').dataset.film = id;
   revealText(oldDate,dir);
   markControls();
@@ -171,7 +172,7 @@
  function filter(){
   interrupt();hidePreview();
   const [medium,area] = all('#filters select').map(s=>s.value);
-  matches = films.map((_,i)=>i).filter(i=>films[i][6].includes(medium) && films[i][7].includes(area));
+  matches = filmOrder.filter(i=>films[i][6].includes(medium) && films[i][7].includes(area));
   section.classList.toggle('no-match',!matches.length);
   $('#empty').hidden = matches.length > 0;
   $('#reset').hidden = !medium && !area;
@@ -197,7 +198,7 @@
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
   e.preventDefault();
   step(e.key==='ArrowLeft'?-1:1);
-  if(years.contains(e.target)) years.children[current]?.focus({preventScroll:true});
+  if(years.contains(e.target)) yearButtons[current]?.focus({preventScroll:true});
  });
  eras.onclick = e=>{
   const button=e.target.closest('button');
@@ -337,7 +338,7 @@
  function nearestYear(x,y){
   let id=current, min=Infinity;
   for(const i of matches){
-   const box=years.children[i].getBoundingClientRect();
+   const box=yearButtons[i].getBoundingClientRect();
    const distance=Math.hypot(x-box.left-box.width/2,y-box.top-box.height/2);
    if(distance<min){min=distance;id=i}
   }

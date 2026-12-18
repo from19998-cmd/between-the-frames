@@ -310,14 +310,30 @@
  show(0);
 
  const glossary=[
- ['一拍一 / 一拍二','On Ones / On Twos','按每秒放映 24 格计算，一拍一每格换画，一拍二每两格换画。后者每秒只需 12 张不同的画。'],
- ['动画十二原则','12 Principles','由弗兰克·托马斯与奥利·约翰斯顿归纳的动画表演经验，包括挤压与拉伸、预备动作、弧线和跟随动作等。'],
- ['有限动画','Limited Animation','画面里只有嘴在说话，身体保持静止。减少重画部分，可以把精力用在构图、声音和剪辑上。'],
- ['洋葱皮','Onion Skinning','让前后几张画以半透明的方式重叠，方便检查运动轨迹和相邻两张画的间隔。'],
- ['CAPS 系统','Computer Animation Production System','迪士尼与皮克斯合作开发的数字上色与合成系统，让手绘线稿在电脑上完成配色与分层摄影。'],
- ['次表面散射','Subsurface Scattering','光进入半透明材料内部，经过散射再从别处透出。逆光下泛红的耳廓就是一个例子。'],
- ['粒子水墨','Particle Ink-Wash','用大量微小粒子的流动和聚散模拟墨色晕染，使摄影机能够在三维空间里穿行于色彩之间。'],
- ['实时渲染引擎','Real-Time Rendering','如 Blender EEVEE 和 Unreal Engine，能快速更新画面，让创作者在改变灯光、材质或镜头时即时预览效果。']
+ ['一拍一 / 一拍二','On Ones / On Twos',
+  '“拍数”表示一张画在银幕上停留几帧。一拍一每帧换画，一拍二让同一张画连续显示两帧。',
+  '同样一秒跑完三步，按每秒 24 帧播放，一拍一可以画 24 个姿势，一拍二只需 12 个。跑速相同，后者每次换姿势的幅度更大。'],
+ ['动画十二原则','12 Principles of Animation',
+  '动画师用来设计动作和表演的十二条经验，帮助观众看懂角色想做什么、用了多大力气。',
+  '角色起跳前先屈膝，这是“预备动作”。落地后身体停住，围巾还在往前甩，这是“跟随动作”。两者让同一次跳跃更有重量感。'],
+ ['有限动画','Limited Animation',
+  '一种有选择地安排运动的制作方法。动画师只重画需要变化的部分，也会重复使用已有的动作，减少每个镜头的绘制量。',
+  '拍一段对话时，可以沿用同一张身体画稿，按台词替换嘴形。等角色听到意外消息，才让整个身体突然向后一仰。'],
+ ['洋葱皮','Onion Skinning',
+  '一种逐帧绘制时的辅助显示功能。当前画面保持清晰，前后几帧像薄纸一样半透明地叠在上面。',
+  '画小球弹跳时，画师能同时看到球经过的几个位置，判断弧线是否顺畅、间距是否合理。这些辅助影像不会出现在成片里。'],
+ ['CAPS 系统','Computer Animation Production System',
+  '迪士尼与皮克斯合作开发的数字制作系统。画师把手绘线稿扫描进电脑，再上色，并把角色、背景和特效合成一个镜头。',
+  '要让角色走过雨中的街道，团队可以分别处理人物、街景和雨丝。调整雨量时，只需修改雨景这一层。'],
+ ['次表面散射','Subsurface Scattering',
+  '光照到皮肤、蜡等材料时，一部分光会进入内部，多次改变方向，再从表面附近的其他位置透出来。',
+  '阳光从背后照过来，薄薄的耳廓会透出柔和的红光。制作三维角色时，模拟这种现象能让皮肤显得柔软、有透光感。'],
+ ['粒子水墨','Particle Ink-Wash',
+  '《深海》团队用来表现水墨晕染的三维动画技术。创作者用大量带颜色的小点模拟颜料在水中的流动。',
+  '粒子聚拢时形成浓重的色块，散开时像墨汁化成薄雾。因为这些点分布在三维空间里，镜头还能穿进色彩内部。'],
+ ['实时渲染引擎','Real-Time Rendering Engine',
+  '渲染引擎根据模型、材质、灯光和摄影机位置计算出画面。“实时”指它能跟上创作者的操作，连续更新画面。',
+  '例如用 Blender 的 EEVEE 调整日落场景时，灯光一移动，就能看到树影随之伸长，方便导演边调光边选择机位。']
 ];
 
  const diagrams=[
@@ -330,15 +346,7 @@
   Array.from({length:18},(_,j)=>`<circle cx="${4+j*3.3}" cy="${20+9*Math.sin(j*.42)}" r="${1+j%3}"/>`).join(''),
   '<path d="M15 11L31 3 48 11V28L31 37 15 28ZM15 11L31 20 48 11M31 20V37"/>'
  ];
- $('#lab-terms').innerHTML=glossary.map(([name,en,desc],i)=>`
+ $('#lab-terms').innerHTML=glossary.map(([name,en,definition,example],i)=>`
   <details><summary><span>${num(i+1)} <svg viewBox="0 0 66 42" aria-hidden="true">${diagrams[i]}</svg></span>${name}<small>${en}</small></summary>
-  <p>${desc}</p><button>查看相关实验 ↗</button></details>`).join('');
- all('#lab-terms button').forEach((b,i)=>b.onclick=()=>{
-  const target=i<4?'#light-table':'#core-crafts';
-  if(i<4){
-   double=true;rates=[0,[1,2,3,1][i]];if(i===3){onion=true;pressed($('#lab-onion'),true)}
-   updateDesks();
-  }else show([0,2,3,2][i-4]);
-  $(target).scrollIntoView();$(target+' button').focus({preventScroll:true});
- });
+  <p>${definition}</p><p>${example}</p></details>`).join('');
 })();
