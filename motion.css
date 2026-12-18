@@ -1,0 +1,57 @@
+/* 首页各图层只移动，不拉伸原有插画。 */
+.cover{clip-path:inset(-2% -5% 0)}
+.art{overflow:visible}
+svg.art{height:auto;aspect-ratio:1402/1122}
+.art g{transition:transform .45s cubic-bezier(.2,.65,.2,1)}
+.art .runner{transition-duration:.24s}
+.art .strip{transition-duration:.34s}
+
+.side-info i{transition:translate .2s ease-out,background .24s,color .24s}
+button:not(:disabled){transition:background-color .2s,color .2s,scale .2s}
+button:not(:disabled):not(#featured):not(.neighbor):active,.ctas a:active{scale:.965}
+.neighbor:active i{scale:.9}
+#open-film{isolation:isolate;position:relative;overflow:hidden;background:var(--black);transition:scale .2s}
+#open-film:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);transform:translateX(-101%);transition:transform .35s cubic-bezier(.2,.75,.24,1)}
+#open-film:is(:hover,:focus-visible):before{transform:none}
+#open-film .arrow{transition:translate .25s}
+#open-film:hover .arrow{translate:3px -3px}
+
+#reel.dragging .sun{translate:calc(var(--distance,0px) * .09) 0}
+#reel.dragging .torn{translate:calc(var(--distance,0px) * .16) 0}
+#reel.dragging .tape{translate:calc(var(--distance,0px) * .12) 0}
+#reel.dragging .side-info{opacity:.25}
+.side-info{transition:opacity .24s}
+#reel.dragging .neighbor img{opacity:1;filter:none}
+.film-meta b .digit{display:inline-block;vertical-align:bottom;width:1ch;height:1.15em;margin:0;padding:0;border:0;position:relative;overflow:hidden;line-height:1.15em}
+.digit i{font-style:normal;position:absolute;inset:0}
+.digit i:first-child{translate:0 -115%}
+
+#years button[aria-current=true]:before{width:8px;height:8px;background:#111;border:0}
+.year-marker{position:absolute;top:0;left:0;z-index:1;width:18px;height:18px;border:4px solid var(--red);border-radius:50%;background:var(--paper);pointer-events:none;transition:transform .37s cubic-bezier(.19,.8,.25,1)}
+.year-preview{width:clamp(180px,14vw,228px);background:var(--black);color:white;padding:5px;position:absolute;z-index:4;pointer-events:none;translate:-50% -100%;opacity:0;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .16s,transform .21s;box-shadow:0 10px 25px #0002}
+.year-preview:after{content:'';position:absolute;background:var(--black);width:12px;height:12px;bottom:-6px;left:calc(50% + var(--tip) - 6px);transform:rotate(45deg)}
+.year-preview img{width:100%;aspect-ratio:1.85;object-fit:cover}
+.year-preview span{display:block;font-size:14px;font-weight:600;padding:8px 6px 6px;line-height:1.45}
+.year-preview b{font:700 14px var(--mono);color:#ff8268;margin-right:4px}
+.year-preview.visible{opacity:1;transform:none}
+
+/* 档案中的剧照与主图保持同一比例，详情列宽独立于屏幕宽度。 */
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(18px,4svh,52px) 0;background:transparent;border:0;color:inherit;overscroll-behavior:contain;overflow-y:auto;--sheet:min(85vw,1080px,130svh)}
+dialog::backdrop{background:#060712b8;opacity:0;transition:opacity .36s ease-out}
+dialog.shown::backdrop{opacity:1}
+dialog article{width:var(--sheet);margin:auto;position:relative}
+dialog article>img{position:relative;background:#111;object-fit:contain;aspect-ratio:1.85;z-index:1}
+dialog article>div{background:var(--paper);padding:clamp(26px,3vw,46px) max(6%,calc((var(--sheet) - 780px)/2)) 48px}
+dialog article h2{font-size:clamp(27px,3vw,42px);font-weight:850}
+dialog article h4{display:flex;align-items:center;gap:12px}
+dialog article h4:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+dialog #close{right:max(12px,calc((100% - var(--sheet))/2 + 16px));top:clamp(22px,6svh,68px);transition:scale .2s,opacity .25s;opacity:0}
+dialog.shown #close{opacity:1}
+dialog #close:hover{background:var(--blue);color:white}
+@media(max-width:720px){
+ dialog{--sheet:100%;padding:0}
+ dialog #close{right:12px;top:12px;width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ dialog::backdrop{transition:none}
+}

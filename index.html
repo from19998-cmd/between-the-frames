@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帧间百年 · Between the Frames | 动画电影百年演进</title>
+<link rel="preload" href="assets/title.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="credits.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="topics.js"></script>
+<script defer src="exhibit.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="timeline.js"></script>
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab-art.js"></script>
+<script defer src="lab-model.js"></script>
+<script defer src="lab.js"></script>
+<link rel="stylesheet" href="parallel.css">
+<script defer src="parallel-sources.js"></script>
+<script defer src="parallel-data.js"></script>
+<script defer src="parallel.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="logo" viewBox="0 0 50 40"><path d="M2 2h34v27H2z" fill="var(--red)" transform="rotate(-10 19 15)"/><path d="M8 7h35v27H8z" fill="var(--paper)" stroke="currentColor" stroke-width="2" transform="rotate(-5 25 20)"/><path fill="currentColor" d="M14 11h36v28H14z"/><path fill="var(--paper)" d="M28 18v14l11-7z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg><use href="#logo"/></svg><span>帧间百年<small>BETWEEN THE FRAMES</small></span></a>
+<nav id="nav"><a href="#timeline"><i>01</i> 编年主轴</a><a href="#lab"><i>02</i> 工艺实验室</a><a href="#tracks"><i>03</i> 平行专题</a><a href="#studio"><i>04</i> 传奇档案</a></nav>
+<div class="actions"><button id="sound" aria-label="环境音" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>SOUND <b>OFF</b></button>
+<button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24" width="21" height="21"><path stroke="currentColor" stroke-width="2.3" fill="none" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="menu" aria-label="展区导航" aria-controls="nav" aria-expanded="false">☰</button></div>
+</div></header>
+<main id="top">
+<div class="wrap intro">
+<div class="cover">
+<div class="copy">
+<div class="kicker"><span></span>DIGITAL EXHIBITION <em></em> 1928 — 2026</div>
+<h1>帧间百年</h1>
+<div class="latin" lang="en">Between the Frames</div>
+<h2>动画电影百年演进 <span>（1928–2026）</span></h2>
+<p>动画的魔术并不在任何一张静止的画纸上，而诞生于一帧与下一帧之间。从 1928 年的银幕汽笛，到今天的开源引擎与人工智能，回望人类如何赋予线条、泥土与像素以呼吸。</p>
+<div class="ctas"><a href="#timeline">开始观展 <svg class="arrow down"><use href="#arrow"/></svg></a><a href="#lab">进入工艺实验室 <svg class="arrow up"><use href="#arrow"/></svg></a></div>
+</div>
+<img class="art" src="assets/cover.webp" fetchpriority="high" alt="拼贴海报，一只奔跑的黑猫跃出胶片，背后是朱红的圆和钴蓝色撕纸">
+</div>
+<div class="stats">
+<div><strong>98</strong><sup>年</sup><span>银幕跨越<small>YEARS</small></span></div>
+<div><strong>12</strong><sup>座</sup><span>影史坐标<small>MILESTONES</small></span></div>
+<div><strong>02</strong><sup>条</sup><span>平行专题<small>TRACKS</small></span></div>
+<div><strong>06</strong><sup>组</sup><span>传奇工坊<small>STUDIOS</small></span></div>
+<div class="barcode" aria-hidden="true"><b></b>BTF–1928–2026</div>
+</div>
+</div>
+<section id="timeline" aria-labelledby="timelineTitle">
+<div class="timeline-inner">
+ <div class="timeline-bar">
+  <div><div class="eyebrow">SECTION 01 &nbsp;/&nbsp; MAIN TIMELINE</div>
+  <h2 id="timelineTitle">百年编年主轴</h2></div>
+  <div id="filters">
+   <button id="reset" hidden>重置</button>
+   <select aria-label="媒介"><option value="">全部媒介</option><option>手绘 2D</option><option>3D CGI</option><option>风格化</option><option>混合</option></select>
+   <select aria-label="地区"><option value="">全部地区</option><option>欧美</option><option>日本</option><option>中国</option></select>
+   <output id="count"></output>
+  </div>
+ </div>
+ <div id="reel" role="group" aria-label="横向拖动或按左右方向键切换作品">
+  <button id="prev" class="neighbor"><span class="still"></span><span class="side-info"><i><svg class="arrow back"><use href="#arrow"/></svg></i><span class="side-name"></span></span></button>
+  <span class="reel-edge">银幕初声</span>
+  <button id="featured">
+   <span class="sun"></span><span class="torn"></span><span class="tape"></span><span class="still"></span>
+  </button>
+  <button id="next" class="neighbor"><span class="still"></span><span class="side-info"><span class="side-name"></span><i><svg class="arrow"><use href="#arrow"/></svg></i></span></button>
+  <span class="reel-edge">未完待续</span>
+ </div>
+ <div class="film-summary">
+  <div class="film-heading" aria-live="polite" aria-atomic="true"></div>
+  <div class="film-intro"></div>
+  <button id="open-film">展开深度档案 <svg class="arrow up"><use href="#arrow"/></svg></button>
+ </div>
+ <div id="empty" hidden>没有符合这组筛选条件的作品。<button data-clear>查看全部</button></div>
+ <div id="years" role="group" aria-label="按年份选择作品"></div>
+ <div id="eras" role="group" aria-label="跳转到纪元"></div>
+</div>
+</section>
+<section id="lab" aria-label="动画工艺与技术实验室">
+<div id="light-table" class="lab-module">
+ <div class="lab-heading">
+  <div><div class="eyebrow">SECTION 02 &nbsp;/&nbsp; CRAFT &amp; TECHNOLOGY LAB</div>
+  <h2>动画师工作台 <small>/ &nbsp;帧率与拍数</small></h2></div>
+  <div class="lab-modes"><button aria-pressed="false">单屏</button><button aria-pressed="true">双屏对比</button></div>
+ </div>
+ <div id="desks"></div>
+ <div class="transport">
+  <div class="lab-steps">
+   <button aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24"><path d="M3 3h3v18H3zm4 9L21 3v18z"/></svg></button>
+   <button id="lab-play" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button>
+   <button aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24"><path d="M18 3h3v18h-3zM3 3l14 9-14 9z"/></svg></button>
+  </div>
+  <select id="lab-rate" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1.0 ×</option><option value="2">2.0 ×</option></select>
+  <label class="lab-seek"><output>01 / 24</output><input type="range" min="1" max="24" value="1" aria-label="逐帧查看"></label>
+  <button id="lab-onion" aria-pressed="true">洋葱皮残影 <span></span></button>
+  <button id="lab-loop" aria-pressed="true">循环 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 0 1 15-6l2 2m0-6v6h-6m7 6A9 9 0 0 1 6 19l-2-2m0 6v-6h6"/></svg></button>
+ </div>
+ <div id="lab-frames" role="group" aria-label="原画序列，拖动或点击选帧"></div>
+
+</div>
+<div class="lab-module" id="core-crafts">
+ <div class="lab-heading">
+  <div><div class="eyebrow">SECTION 02 &nbsp;/&nbsp; CRAFT &amp; TECHNOLOGY LAB</div>
+  <h2>动画师工作台 <small>/ &nbsp;核心工艺</small></h2></div>
+  <div class="craft-nav"><output>01 / 04</output>
+   <button aria-label="上一项工艺"><svg class="arrow back"><use href="#arrow"/></svg></button>
+   <button aria-label="下一项工艺"><svg class="arrow"><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+ <div id="lab-tabs"></div>
+ <div class="craft-work">
+  <div class="craft-view">
+   <canvas id="lab-scene" width="1800" height="1200" tabindex="0"></canvas>
+   <div id="lab-tools"></div>
+  </div>
+  <div id="craft-panel"></div>
+ </div>
+ <p id="craft-note"></p>
+</div>
+<div class="lab-module" id="lab-glossary">
+ <div class="lab-heading"><div><div class="eyebrow">SECTION 02 &nbsp;/&nbsp; CRAFT &amp; TECHNOLOGY LAB</div>
+ <h2>动画师工作台 <small>/ &nbsp;术语速查</small></h2></div></div>
+ <div id="lab-terms"></div>
+</div>
+</section>
+<section id="tracks" aria-label="平行专题"></section>
+<section id="studio"><div class="wrap">
+<div class="eyebrow">SECTION 04 &nbsp; / &nbsp; STUDIOS & MASTERS</div>
+<h2>传奇工坊与造梦者</h2><p>沿着创作者的足迹，重访作品。展开工坊，点击片名查看对应档案。</p>
+<div id="studios"></div>
+<h3>独立先锋作者</h3><div id="masters"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="#top">返回顶部 ↑</a><svg width="56" height="44"><use href="#logo"/></svg>
+<p>技术不断更迭，但赋予静止画幅以心跳的，<br>始终是帧与帧之间的人类想象。</p>
+<small>BETWEEN THE FRAMES &nbsp; © 2026 &nbsp; / &nbsp; 影片图像版权归原权利人所有，来源见各档案</small>
+<div class="watermark">《生成式人工智能及编程实践 2026年秋学期》</div>
+</div></footer>
+<dialog aria-labelledby="filmTitle"><button id="close" aria-label="关闭档案">×</button><article></article></dialog>
+</body></html>
