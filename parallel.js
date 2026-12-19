@@ -315,5 +315,11 @@
       reveal(0);
     }
   };
+  root.addEventListener('guide-home',()=>covers(false));
+  root.addEventListener('guide-topic',({detail})=>{
+    book=detail.book;
+    if(detail.study)study(detail.index);
+    else reader(detail.index);
+  });
   covers(false);
 })();

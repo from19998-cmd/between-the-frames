@@ -274,5 +274,16 @@
       show(`${img(k,t)}<h3>${t}　${y}</h3><p>${p}</p>${attribution(k)}`,'sa-work');
     }
   };
+  root.addEventListener('guide-home',()=>home(false));
+  root.addEventListener('guide-studio',({detail})=>{
+    if(detail.studio!=null)openStudio(locked=detail.studio);
+    else{
+      group=Math.floor(detail.person/3);
+      home(false);
+      go(one('.sa-masters'));
+      one('[data-person="'+detail.person+'"]').focus({preventScroll:true});
+      bio(detail.person);
+    }
+  });
   home(false);
 })();

@@ -354,5 +354,11 @@
  };
  years.onpointermove=e=>{if(e.pointerId===scrub)nearestYear(e.clientX,e.clientY)};
  years.onlostpointercapture=()=>{scrub=null};
+ section.addEventListener('guide-film',({detail})=>{
+  interrupt();hidePreview();
+  all('#filters select').forEach(s=>s.selectedIndex=0);
+  current=detail;
+  filter();
+ });
  filter();
 })();
