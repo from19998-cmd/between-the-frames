@@ -55,22 +55,36 @@ $('#full').onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',()=>$('#full').title=document.fullscreenElement?'退出全屏':'进入全屏');
 
-// 用户开启环境音后，合成一段缓慢循环的钟琴音色。
-let audio,timer,beat=0;
-function chime(){
- const seq=[60,67,74,76,71,67,64,62,57,64,69,74,76,72,67,64];
- const now=audio.currentTime;
- const tone=audio.createOscillator(),vol=audio.createGain();
- tone.frequency.value=440*2**((seq[beat++%seq.length]-69)/12);
- vol.gain.setValueAtTime(0,now);
- vol.gain.linearRampToValueAtTime(.047,now+.04);
- vol.gain.exponentialRampToValueAtTime(.0001,now+2.5);
- tone.connect(vol).connect(audio.destination);tone.start();tone.stop(now+2.6)
+// Scott Buckley《Childhood》，首次点击才加载。
+const soundButton=$('#sound');
+const score=new Audio();
+score.loop=true;
+score.preload='none';
+score.volume=0;
+let fadeTimer;
+function setMusic(on){
+ clearInterval(fadeTimer);
+ soundButton.setAttribute('aria-pressed',String(on));
+ $('#sound b').textContent=on?'ON':'OFF';
+ const start=performance.now(), from=score.volume;
+ const target=on ? 0.16 : 0;
+ fadeTimer=setInterval(()=>{
+  const t=Math.min(1,(performance.now()-start)/(on?850:420));
+  score.volume=from+(target-from)*(.5-.5*Math.cos(Math.PI*t));
+  if(t===1){
+   clearInterval(fadeTimer);
+   if(!on)score.pause();
+  }
+ },25);
 }
-$('#sound').onclick=async()=>{
- if(!audio){
-  audio=new AudioContext();await audio.resume();chime();timer=setInterval(chime,535);
- }else{clearInterval(timer);audio.close();audio=null}
- $('#sound').setAttribute('aria-pressed',!!audio);
- $('#sound b').textContent=audio?'ON':'OFF';
+soundButton.onclick=()=>{
+ if(soundButton.getAttribute('aria-pressed')==='true'){
+  setMusic(false);
+  return;
+ }
+ if(!score.src)score.src='assets/childhood.mp3';
+ setMusic(true);
+ score.play().catch(err=>{
+  if(err.name!=='AbortError')setMusic(false);
+ });
 };

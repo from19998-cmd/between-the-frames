@@ -105,7 +105,9 @@
   if(playing&&visible&&!document.hidden)raf=requestAnimationFrame(tick);
  }
  function jump(f){
-  playback(false);time=loop?(f+24)%24:limit(f,0,23);draw();
+  const next=loop?(f+24)%24:limit(f,0,23);
+  if(Math.floor(time)!==next)playEffect('tick');
+  playback(false);time=next;draw();
  }
  play.onclick=()=>{if(!playing&&time>=23&&!loop)time=0;playback(!playing);draw()};
  $('.lab-steps button:first-child').onclick=()=>jump(Math.floor(time)-1);

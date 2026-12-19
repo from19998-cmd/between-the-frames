@@ -154,6 +154,7 @@
  function show(id,dir=Math.sign(matches.indexOf(id)-matches.indexOf(current))){
   if(!matches.includes(id)) return;
   const oldDate=films[current]?.[0]||'';
+  if(dir && current!==id) playEffect(scrub!=null?'tick':'reel');
   current = id;
   const i = matches.indexOf(id);
   const focus = document.activeElement;
